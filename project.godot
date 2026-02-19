@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="ProjectHybridTest1"
+config/features=PackedStringArray("4.6", "Mobile")
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/Title.tscn"
+
+[autoload]
+
+TurnManager="*res://scripts/core/turn_manager.gd"
+DamageSystem="*res://scripts/core/damage_system.gd"
+StatusSystem="*res://scripts/core/status_system.gd"
+ContentRegistry="*res://scripts/core/content_registry.gd"
+CaptureSystem="*res://scripts/core/capture_system.gd"
+ResonanceManager="*res://scripts/core/resonance_manager.gd"
+BiomeManager="*res://scripts/core/biome_manager.gd"
+CampaignManager="*res://scripts/core/campaign_manager.gd"
+CombatManager="*res://scripts/core/combat_manager.gd"
+HeartBossManager="*res://scripts/core/heart_boss_manager.gd"
+InventoryManager="*res://scripts/core/inventory_manager.gd"
+SaveManager="*res://scripts/core/save_manager.gd"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"

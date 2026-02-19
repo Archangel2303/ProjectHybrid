@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://voqvk3kr23r6"]
+
+[ext_resource type="Script" uid="uid://rdycx22lq3ln" path="res://project_hybrid.gd" id="1_5rwve"]
+
+[node name="ProjectHybrid" type="Node3D" unique_id=1059296370]
+script = ExtResource("1_5rwve")

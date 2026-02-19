@@ -1,0 +1,103 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/combat_scene.gd" id="1_cmb"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(16, 16)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.5
+height = 1.0
+
+[node name="Combat" type="Node3D"]
+script = ExtResource("1_cmb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.5, 0, 0.353553, 0.612372, -0.707107, 0.353553, 0.612372, 0.707107, 0, 6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 7.5, 10)
+current = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_1")
+
+[node name="PlaceholderEnemy" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -1)
+mesh = SubResource("SphereMesh_1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Margin" type="MarginContainer" parent="CanvasLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Margin/VBox"]
+layout_mode = 2
+text = "Combat"
+
+[node name="ItemRow" type="HBoxContainer" parent="CanvasLayer/Margin/VBox"]
+layout_mode = 2
+
+[node name="ItemSelect" type="OptionButton" parent="CanvasLayer/Margin/VBox/ItemRow"]
+layout_mode = 2
+
+[node name="TargetSelect" type="OptionButton" parent="CanvasLayer/Margin/VBox/ItemRow"]
+layout_mode = 2
+
+[node name="UseItem" type="Button" parent="CanvasLayer/Margin/VBox/ItemRow"]
+layout_mode = 2
+text = "Use Item"
+
+[node name="RunBattle" type="Button" parent="CanvasLayer/Margin/VBox"]
+layout_mode = 2
+text = "Run Battle"
+
+[node name="Status" type="Label" parent="CanvasLayer/Margin/VBox"]
+layout_mode = 2
+text = "Status"
+
+[node name="OverflowRow" type="HBoxContainer" parent="CanvasLayer/Margin/VBox"]
+visible = false
+layout_mode = 2
+
+[node name="OverflowHelp" type="Label" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+text = "Legendary Overflow"
+
+[node name="OverflowChoice" type="OptionButton" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+
+[node name="ReleaseHelp" type="Label" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+text = "Release target"
+
+[node name="OverflowRoster" type="OptionButton" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+
+[node name="FeedHelp" type="Label" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+text = "Feed party target"
+
+[node name="OverflowParty" type="OptionButton" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+
+[node name="ConfirmOverflow" type="Button" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+text = "Confirm"
+
+[node name="CancelOverflow" type="Button" parent="CanvasLayer/Margin/VBox/OverflowRow"]
+layout_mode = 2
+text = "Cancel/Decline"
+
+[connection signal="pressed" from="CanvasLayer/Margin/VBox/ItemRow/UseItem" to="." method="_on_UseItem_pressed"]
+[connection signal="pressed" from="CanvasLayer/Margin/VBox/RunBattle" to="." method="_on_RunBattle_pressed"]
+[connection signal="pressed" from="CanvasLayer/Margin/VBox/OverflowRow/ConfirmOverflow" to="." method="_on_ConfirmOverflow_pressed"]
+[connection signal="pressed" from="CanvasLayer/Margin/VBox/OverflowRow/CancelOverflow" to="." method="_on_CancelOverflow_pressed"]

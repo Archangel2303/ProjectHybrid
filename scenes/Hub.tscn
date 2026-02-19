@@ -1,0 +1,194 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/hub.gd" id="1_hub"]
+
+[node name="Hub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hub")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Summary" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "Hub"
+
+[node name="Columns" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="RosterColumn" type="VBoxContainer" parent="Margin/VBox/Columns"]
+layout_mode = 2
+
+[node name="RosterList" type="ItemList" parent="Margin/VBox/Columns/RosterColumn"]
+custom_minimum_size = Vector2(330, 420)
+layout_mode = 2
+
+[node name="RosterButtons" type="HBoxContainer" parent="Margin/VBox/Columns/RosterColumn"]
+layout_mode = 2
+
+[node name="AddParty" type="Button" parent="Margin/VBox/Columns/RosterColumn/RosterButtons"]
+layout_mode = 2
+text = "Add to Party"
+
+[node name="RemoveParty" type="Button" parent="Margin/VBox/Columns/RosterColumn/RosterButtons"]
+layout_mode = 2
+text = "Remove Party"
+
+[node name="Release" type="Button" parent="Margin/VBox/Columns/RosterColumn/RosterButtons"]
+layout_mode = 2
+text = "Release"
+
+[node name="DetailsColumn" type="VBoxContainer" parent="Margin/VBox/Columns"]
+layout_mode = 2
+
+[node name="Details" type="RichTextLabel" parent="Margin/VBox/Columns/DetailsColumn"]
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+
+[node name="Party" type="Label" parent="Margin/VBox/Columns/DetailsColumn"]
+layout_mode = 2
+text = "Party"
+
+[node name="BuildingRow" type="HBoxContainer" parent="Margin/VBox/Columns/DetailsColumn"]
+layout_mode = 2
+
+[node name="BuildingSelect" type="OptionButton" parent="Margin/VBox/Columns/DetailsColumn/BuildingRow"]
+layout_mode = 2
+
+[node name="AssignBuilding" type="Button" parent="Margin/VBox/Columns/DetailsColumn/BuildingRow"]
+layout_mode = 2
+text = "Assign Task"
+
+[node name="SystemsColumn" type="VBoxContainer" parent="Margin/VBox/Columns"]
+layout_mode = 2
+
+[node name="TrapperLabel" type="Label" parent="Margin/VBox/Columns/SystemsColumn"]
+layout_mode = 2
+text = "Trapper Offers"
+
+[node name="TrapperList" type="ItemList" parent="Margin/VBox/Columns/SystemsColumn"]
+custom_minimum_size = Vector2(320, 110)
+layout_mode = 2
+
+[node name="TrapperButtons" type="HBoxContainer" parent="Margin/VBox/Columns/SystemsColumn"]
+layout_mode = 2
+
+[node name="Recruit" type="Button" parent="Margin/VBox/Columns/SystemsColumn/TrapperButtons"]
+layout_mode = 2
+text = "Recruit"
+
+[node name="RefreshTrapper" type="Button" parent="Margin/VBox/Columns/SystemsColumn/TrapperButtons"]
+layout_mode = 2
+text = "Refresh"
+
+[node name="RecruitPromptRow" type="HBoxContainer" parent="Margin/VBox/Columns/SystemsColumn"]
+visible = false
+layout_mode = 2
+
+[node name="RecruitHelp" type="Label" parent="Margin/VBox/Columns/SystemsColumn/RecruitPromptRow"]
+layout_mode = 2
+text = "Roster Full: release target"
+
+[node name="ReleaseSelect" type="OptionButton" parent="Margin/VBox/Columns/SystemsColumn/RecruitPromptRow"]
+layout_mode = 2
+
+[node name="ConfirmRecruitRelease" type="Button" parent="Margin/VBox/Columns/SystemsColumn/RecruitPromptRow"]
+layout_mode = 2
+text = "Confirm Replace"
+
+[node name="CancelRecruitRelease" type="Button" parent="Margin/VBox/Columns/SystemsColumn/RecruitPromptRow"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="QuietLabel" type="Label" parent="Margin/VBox/Columns/SystemsColumn"]
+layout_mode = 2
+text = "The Quiet"
+
+[node name="QuietList" type="ItemList" parent="Margin/VBox/Columns/SystemsColumn"]
+custom_minimum_size = Vector2(320, 110)
+layout_mode = 2
+
+[node name="TrainLabel" type="Label" parent="Margin/VBox/Columns/SystemsColumn"]
+layout_mode = 2
+text = "Training Hall"
+
+[node name="MovePool" type="ItemList" parent="Margin/VBox/Columns/SystemsColumn"]
+custom_minimum_size = Vector2(320, 95)
+layout_mode = 2
+
+[node name="EquippedMoves" type="ItemList" parent="Margin/VBox/Columns/SystemsColumn"]
+custom_minimum_size = Vector2(320, 95)
+layout_mode = 2
+
+[node name="TrainButtons" type="HBoxContainer" parent="Margin/VBox/Columns/SystemsColumn"]
+layout_mode = 2
+
+[node name="EquipMove" type="Button" parent="Margin/VBox/Columns/SystemsColumn/TrainButtons"]
+layout_mode = 2
+text = "Equip"
+
+[node name="UnequipMove" type="Button" parent="Margin/VBox/Columns/SystemsColumn/TrainButtons"]
+layout_mode = 2
+text = "Unequip"
+
+[node name="ShopRow" type="HBoxContainer" parent="Margin/VBox/Columns/SystemsColumn"]
+layout_mode = 2
+
+[node name="ShopSelect" type="OptionButton" parent="Margin/VBox/Columns/SystemsColumn/ShopRow"]
+layout_mode = 2
+
+[node name="BuyItem" type="Button" parent="Margin/VBox/Columns/SystemsColumn/ShopRow"]
+layout_mode = 2
+text = "Buy"
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="BiomeSelect" type="OptionButton" parent="Margin/VBox/Footer"]
+layout_mode = 2
+
+[node name="Embark" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+text = "Embark"
+
+[node name="Heart" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+text = "Heart"
+
+[node name="Save" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+text = "Save"
+
+[node name="BackMain" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+text = "Main"
+
+[connection signal="item_selected" from="Margin/VBox/Columns/RosterColumn/RosterList" to="." method="_on_RosterList_item_selected"]
+[connection signal="pressed" from="Margin/VBox/Columns/RosterColumn/RosterButtons/AddParty" to="." method="_on_AddParty_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/RosterColumn/RosterButtons/RemoveParty" to="." method="_on_RemoveParty_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/RosterColumn/RosterButtons/Release" to="." method="_on_Release_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/DetailsColumn/BuildingRow/AssignBuilding" to="." method="_on_AssignBuilding_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/TrapperButtons/Recruit" to="." method="_on_Recruit_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/TrapperButtons/RefreshTrapper" to="." method="_on_RefreshTrapper_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/RecruitPromptRow/ConfirmRecruitRelease" to="." method="_on_ConfirmRecruitRelease_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/RecruitPromptRow/CancelRecruitRelease" to="." method="_on_CancelRecruitRelease_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/TrainButtons/EquipMove" to="." method="_on_EquipMove_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/TrainButtons/UnequipMove" to="." method="_on_UnequipMove_pressed"]
+[connection signal="pressed" from="Margin/VBox/Columns/SystemsColumn/ShopRow/BuyItem" to="." method="_on_BuyItem_pressed"]
+[connection signal="pressed" from="Margin/VBox/Footer/Embark" to="." method="_on_Embark_pressed"]
+[connection signal="pressed" from="Margin/VBox/Footer/Heart" to="." method="_on_Heart_pressed"]
+[connection signal="pressed" from="Margin/VBox/Footer/Save" to="." method="_on_Save_pressed"]
+[connection signal="pressed" from="Margin/VBox/Footer/BackMain" to="." method="_on_BackMain_pressed"]

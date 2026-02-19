@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/save_select.gd" id="1_save"]
+
+[node name="SaveSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_save")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "Save Select (5 Slots)"
+
+[node name="SlotList" type="ItemList" parent="Margin/VBox"]
+custom_minimum_size = Vector2(720, 260)
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="Select" type="Button" parent="Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Select Slot"
+
+[node name="Create" type="Button" parent="Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Create Save"
+
+[node name="Delete" type="Button" parent="Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Delete Save"
+
+[node name="Back" type="Button" parent="Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Back"
+
+[node name="Status" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "Status"
+
+[connection signal="item_selected" from="Margin/VBox/SlotList" to="." method="_on_SlotList_item_selected"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Select" to="." method="_on_Select_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Create" to="." method="_on_Create_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Delete" to="." method="_on_Delete_pressed"]
+[connection signal="pressed" from="Margin/VBox/Buttons/Back" to="." method="_on_Back_pressed"]
