@@ -2,6 +2,11 @@ extends Node
 
 signal battle_finished(victory: bool)
 signal battle_resolved(result: Dictionary)
+signal turn_started(unit)
+signal move_executed(attacker, move, targets, damage)
+signal status_applied(target, status)
+signal unit_died(unit)
+signal battle_end(result: Dictionary)
 
 const MoveDefScript = preload("res://scripts/resources/move_def.gd")
 const FormDefScript = preload("res://scripts/resources/form_def.gd")
@@ -17,6 +22,7 @@ var combat_paused: bool = false
 var pending_item_action: Dictionary = {}
 var current_node_type: String = "Combat"
 var pending_legendary_overflow: Dictionary = {}
+var player_move_preference_index: int = -1
 
 @export var auto_attempt_capture_on_legendary_defeat: bool = true
 @export_enum("Soothe", "Restrain", "Overwhelm") var debug_capture_method: String = "Restrain"
@@ -50,10 +56,19 @@ func queue_item_use(item_id: String, target_index: int) -> void:
 	}
 
 
-func start_expedition_battle(party: Array, node_type: String, biome_multiplier: float) -> Dictionary:
+func set_player_move_preference(move_index: int) -> void:
+	player_move_preference_index = move_index
+
+
+func clear_player_move_preference() -> void:
+	player_move_preference_index = -1
+
+
+func start_expedition_battle(party: Array, node_type: String, biome_multiplier: float, enemy_count_override: int = -1) -> Dictionary:
 	pending_legendary_overflow.clear()
-	_setup_expedition_battle(party, node_type, biome_multiplier)
+	_setup_expedition_battle(party, node_type, biome_multiplier, enemy_count_override)
 	var victory: bool = _run_battle_loop()
+	clear_player_move_preference()
 	var defeated_allies: int = 0
 	for ally in allies:
 		if not ally.is_alive():
@@ -69,7 +84,7 @@ func start_expedition_battle(party: Array, node_type: String, biome_multiplier: 
 	return result
 
 
-func _setup_expedition_battle(party: Array, node_type: String, biome_multiplier: float) -> void:
+func _setup_expedition_battle(party: Array, node_type: String, biome_multiplier: float, enemy_count_override: int = -1) -> void:
 	set_meta("turn_manager", get_node("/root/TurnManager"))
 	set_meta("status_system", get_node("/root/StatusSystem"))
 	current_node_type = node_type
@@ -81,6 +96,8 @@ func _setup_expedition_battle(party: Array, node_type: String, biome_multiplier:
 	var content_registry: Node = get_node("/root/ContentRegistry")
 	var base_pool: Array[String] = content_registry.call("recruit_pool_for_biome", get_node("/root/CampaignManager").get("current_biome"))
 	var enemy_count: int = 1 if node_type == "Legendary" else 3
+	if enemy_count_override >= 1 and node_type != "Legendary":
+		enemy_count = enemy_count_override
 	for i in enemy_count:
 		var breed_id: String = base_pool[rng.randi_range(0, base_pool.size() - 1)]
 		var enemy = content_registry.call("create_keepsake", breed_id, 0, "%s Enemy %d" % [node_type, i + 1])
@@ -167,6 +184,8 @@ func _run_battle_loop() -> bool:
 		if not actor.is_alive():
 			continue
 
+		emit_signal("turn_started", actor)
+
 		if not actor.can_act(rng):
 			print("[Combat] %s failed action due to status." % actor.nickname)
 			actor.tick_status_end_turn()
@@ -192,16 +211,20 @@ func _run_battle_loop() -> bool:
 		if exec_move.power > 0:
 			var result: Dictionary = get_node("/root/DamageSystem").call("resolve_damage", actor, target, exec_move)
 			print("[Combat] %s used %s on %s for %d damage." % [actor.nickname, exec_move.move_name, target.nickname, result.damage])
+			emit_signal("move_executed", actor, exec_move, [target], int(result.damage))
 		else:
 			print("[Combat] %s used %s (utility)." % [actor.nickname, exec_move.move_name])
+			emit_signal("move_executed", actor, exec_move, [target], 0)
 
 		if exec_move.applies_status:
 			var applied: bool = get_meta("status_system").call("apply_move_status", target, exec_move, rng)
 			if applied:
 				print("[Combat] %s afflicted %s with %s." % [actor.nickname, target.nickname, exec_move.applies_status.status_name])
+				emit_signal("status_applied", target, exec_move.applies_status)
 
 		if not target.is_alive():
 			print("[Combat] %s was defeated." % target.nickname)
+			emit_signal("unit_died", target)
 			if enemies.has(target) and target.breed and target.breed.is_legendary:
 				_handle_legendary_defeat_capture(target)
 
@@ -214,6 +237,7 @@ func _run_battle_loop() -> bool:
 	var victory: bool = _team_has_alive(allies) and not _team_has_alive(enemies)
 	_grant_end_battle_xp(victory)
 	print("[Combat] Battle complete. Victory: %s" % str(victory))
+	emit_signal("battle_end", {"victory": victory, "node_type": current_node_type})
 	return victory
 
 
@@ -261,6 +285,8 @@ func _pick_move(actor):
 		fallback.type = "True"
 		fallback.power = 10
 		return fallback
+	if allies.has(actor) and player_move_preference_index >= 0 and player_move_preference_index < actor.moves.size():
+		return actor.moves[player_move_preference_index]
 	return actor.moves[rng.randi_range(0, actor.moves.size() - 1)]
 
 

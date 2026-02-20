@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ExpeditionTableDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/expedition_table_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/resources/expedition_table_row_def.gd" id="2"]
+
+[sub_resource type="Resource" id="1" script=ExtResource("2")]
+band_name = "A"
+min_clearing_count = 3
+max_clearing_count = 4
+objective_clear_encounters = 2
+objective_find_chests = 1
+elite_chance = 0.12
+legendary_chance = 0.07
+corridor_trap_chance = 0.2
+corridor_random_combat_chance = 0.35
+clearing_chest_chance = 0.25
+clearing_combat_chance = 0.45
+clearing_both_chance = 0.3
+reward_tier = "low"
+
+[sub_resource type="Resource" id="2" script=ExtResource("2")]
+band_name = "B"
+min_clearing_count = 4
+max_clearing_count = 6
+objective_clear_encounters = 3
+objective_find_chests = 2
+elite_chance = 0.25
+legendary_chance = 0.11
+corridor_trap_chance = 0.24
+corridor_random_combat_chance = 0.41
+clearing_chest_chance = 0.25
+clearing_combat_chance = 0.4
+clearing_both_chance = 0.35
+reward_tier = "mid"
+
+[sub_resource type="Resource" id="3" script=ExtResource("2")]
+band_name = "C"
+min_clearing_count = 6
+max_clearing_count = 8
+objective_clear_encounters = 4
+objective_find_chests = 2
+elite_chance = 0.36
+legendary_chance = 0.2
+corridor_trap_chance = 0.3
+corridor_random_combat_chance = 0.44
+clearing_chest_chance = 0.2
+clearing_combat_chance = 0.45
+clearing_both_chance = 0.35
+reward_tier = "high"
+
+[resource]
+script = ExtResource("1")
+biome_id = "Glass Delta"
+rows = Array[Resource]([SubResource("1"), SubResource("2"), SubResource("3")])

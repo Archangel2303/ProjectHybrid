@@ -284,8 +284,12 @@ func deserialize(data: Dictionary, content_registry: Node) -> void:
 	trauma = int(data.get("trauma", 0))
 	bond = int(data.get("bond", 50))
 	passive_id = String(data.get("passive_id", ""))
-	quirks = Array(data.get("quirks", [])).duplicate()
-	injuries = Array(data.get("injuries", [])).duplicate()
+	quirks.clear()
+	for entry in Array(data.get("quirks", [])):
+		quirks.append(String(entry))
+	injuries.clear()
+	for entry in Array(data.get("injuries", [])):
+		injuries.append(String(entry))
 	strain_flag = bool(data.get("strain_flag", false))
 	friend_flag = bool(data.get("friend_flag", false))
 	moves.clear()

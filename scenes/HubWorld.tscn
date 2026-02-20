@@ -1,0 +1,255 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hub_world.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/player_controller_3d.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/party_follower.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/building_interactable.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/UI_BuildingMenu.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/world/scene_flow.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/world/world_debug_overlay.gd" id="7"]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="CapsuleShape3D" id="3"]
+radius = 0.5
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="4"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="SphereMesh" id="5"]
+radius = 0.5
+
+[node name="HubWorld" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, 20, 0)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("1")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 14)
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("3")
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+position = Vector3(0, 1.4, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+current = true
+
+[node name="Followers" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Infirmary" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(-12, 1, 8)
+script = ExtResource("4")
+building_id = "Infirmary"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Infirmary"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/Infirmary"]
+position = Vector3(0, 1.8, 0)
+text = "Infirmary"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/Infirmary"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="ComfortHall" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(-7, 1, 8)
+script = ExtResource("4")
+building_id = "Comfort Hall"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/ComfortHall"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/ComfortHall"]
+position = Vector3(0, 1.8, 0)
+text = "Comfort Hall"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/ComfortHall"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="PressureRoom" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(-2, 1, 8)
+script = ExtResource("4")
+building_id = "Pressure Room"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/PressureRoom"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/PressureRoom"]
+position = Vector3(0, 1.8, 0)
+text = "Pressure Room"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/PressureRoom"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="StabilityClinic" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(3, 1, 8)
+script = ExtResource("4")
+building_id = "Stability Clinic"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/StabilityClinic"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/StabilityClinic"]
+position = Vector3(0, 1.8, 0)
+text = "Stability Clinic"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/StabilityClinic"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="TrainingHall" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(8, 1, 8)
+script = ExtResource("4")
+building_id = "Training Hall"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/TrainingHall"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/TrainingHall"]
+position = Vector3(0, 1.8, 0)
+text = "Training Hall"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/TrainingHall"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Shop" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(-10, 1, 2)
+script = ExtResource("4")
+building_id = "Shop"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Shop"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/Shop"]
+position = Vector3(0, 1.8, 0)
+text = "Shop"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/Shop"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Trapper" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(-5, 1, 2)
+script = ExtResource("4")
+building_id = "Trapper"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Trapper"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/Trapper"]
+position = Vector3(0, 1.8, 0)
+text = "Trapper"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/Trapper"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Quiet" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(0, 1, 2)
+script = ExtResource("4")
+building_id = "The Quiet"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/Quiet"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/Quiet"]
+position = Vector3(0, 1.8, 0)
+text = "The Quiet"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/Quiet"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="ExpeditionGate" type="Area3D" parent="Buildings" groups=["building_interactable"]]
+position = Vector3(10, 1, 0)
+script = ExtResource("4")
+building_id = "Expedition Gate"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Buildings/ExpeditionGate"]
+shape = SubResource("4")
+
+[node name="Label3D" type="Label3D" parent="Buildings/ExpeditionGate"]
+position = Vector3(0, 1.8, 0)
+text = "Expedition Gate"
+
+[node name="Sphere" type="MeshInstance3D" parent="Buildings/ExpeditionGate"]
+mesh = SubResource("5")
+position = Vector3(0, 1, 0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="InteractHint" type="Label" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 52.0
+text = "Press E to interact"
+
+[node name="UI_BuildingMenu" parent="CanvasLayer" instance=ExtResource("5")]
+
+[node name="SceneFlow" type="CanvasLayer" parent="."]
+script = ExtResource("6")
+
+[node name="FadeRect" type="ColorRect" parent="SceneFlow"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+
+[node name="WorldDebugOverlay" type="CanvasLayer" parent="."]
+script = ExtResource("7")
+
+[node name="Margin" type="MarginContainer" parent="WorldDebugOverlay"]
+layout_mode = 1
+anchors_preset = 1
+anchor_right = 0.45
+anchor_bottom = 0.35
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="Panel" type="PanelContainer" parent="WorldDebugOverlay/Margin"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="WorldDebugOverlay/Margin/Panel"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true

@@ -23,7 +23,7 @@ func _on_pick_starter(starter_id: String) -> void:
 	SaveManager.new_game()
 	CampaignManager.start_new_campaign(starter_id)
 	SaveManager.save_game()
-	get_tree().change_scene_to_file("res://scenes/Hub.tscn")
+	get_tree().change_scene_to_file("res://scenes/HubWorld.tscn")
 
 
 func _on_Back_pressed() -> void:

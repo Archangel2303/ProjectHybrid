@@ -27,7 +27,7 @@ func _on_Continue_pressed() -> void:
 	if CampaignManager.roster.size() == 0:
 		status_label.text = "Slot has no active campaign. Choose New Game."
 		return
-	get_tree().change_scene_to_file("res://scenes/Hub.tscn")
+	get_tree().change_scene_to_file("res://scenes/HubWorld.tscn")
 
 
 func _on_NewGame_pressed() -> void:

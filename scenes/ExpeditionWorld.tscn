@@ -1,0 +1,147 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/expedition_world.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/player_controller_3d.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/party_follower.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/UI_ExpeditionHUD.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/world/scene_flow.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/world/world_debug_overlay.gd" id="6"]
+[ext_resource type="Resource" path="res://resources/biomes/AshenWilds_ExpeditionTable.tres" id="7"]
+[ext_resource type="Resource" path="res://resources/biomes/RootedFen_ExpeditionTable.tres" id="8"]
+[ext_resource type="Resource" path="res://resources/biomes/GlassDelta_ExpeditionTable.tres" id="9"]
+[ext_resource type="Resource" path="res://resources/biomes/GaleSpires_ExpeditionTable.tres" id="10"]
+[ext_resource type="Resource" path="res://resources/biomes/SilentVault_ExpeditionTable.tres" id="11"]
+
+[sub_resource type="BoxMesh" id="1"]
+size = Vector3(14, 1, 50)
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(14, 1, 50)
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(12, 2, 5)
+
+[sub_resource type="BoxShape3D" id="4"]
+size = Vector3(8, 2, 8)
+
+[sub_resource type="CapsuleShape3D" id="5"]
+radius = 0.5
+height = 1.8
+
+[sub_resource type="BoxMesh" id="6"]
+size = Vector3(1, 1, 1)
+
+[node name="ExpeditionWorld" type="Node3D"]
+script = ExtResource("1")
+table_defs = Array[Resource]([ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11")])
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, 12, 0)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 20)
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("5")
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+position = Vector3(0, 1.4, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+current = true
+
+[node name="Followers" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Corridor" type="Node3D" parent="."]
+
+[node name="FloorBody" type="StaticBody3D" parent="Corridor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/FloorBody"]
+shape = SubResource("2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Corridor/FloorBody"]
+mesh = SubResource("1")
+
+[node name="SurpriseTrigger" type="Area3D" parent="Corridor"]
+position = Vector3(0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/SurpriseTrigger"]
+shape = SubResource("3")
+
+[node name="ExitTrigger" type="Area3D" parent="Corridor"]
+position = Vector3(0, 1, -20)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corridor/ExitTrigger"]
+shape = SubResource("3")
+
+[node name="Clearing" type="Node3D" parent="."]
+
+[node name="RoomBody" type="StaticBody3D" parent="Clearing"]
+position = Vector3(0, 0, -30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Clearing/RoomBody"]
+shape = SubResource("4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Clearing/RoomBody"]
+mesh = SubResource("6")
+scale = Vector3(8, 0.5, 8)
+
+[node name="ChestArea" type="Area3D" parent="Clearing"]
+position = Vector3(-2, 1, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Clearing/ChestArea"]
+shape = SubResource("3")
+
+[node name="ChestLabel" type="Label3D" parent="Clearing/ChestArea"]
+position = Vector3(0, 1.5, 0)
+text = "Chest"
+
+[node name="EncounterArea" type="Area3D" parent="Clearing"]
+position = Vector3(2, 1, -32)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Clearing/EncounterArea"]
+shape = SubResource("3")
+
+[node name="EncounterLabel" type="Label3D" parent="Clearing/EncounterArea"]
+position = Vector3(0, 1.5, 0)
+text = "Encounter"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI_ExpeditionHUD" parent="CanvasLayer" instance=ExtResource("4")]
+
+[node name="SceneFlow" type="CanvasLayer" parent="."]
+script = ExtResource("5")
+
+[node name="FadeRect" type="ColorRect" parent="SceneFlow"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+
+[node name="WorldDebugOverlay" type="CanvasLayer" parent="."]
+script = ExtResource("6")
+
+[node name="Margin" type="MarginContainer" parent="WorldDebugOverlay"]
+layout_mode = 1
+anchors_preset = 1
+anchor_right = 0.45
+anchor_bottom = 0.35
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="Panel" type="PanelContainer" parent="WorldDebugOverlay/Margin"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="WorldDebugOverlay/Margin/Panel"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true

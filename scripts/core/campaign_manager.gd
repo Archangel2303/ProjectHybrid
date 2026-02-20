@@ -120,7 +120,9 @@ func import_state(data: Dictionary) -> void:
 		if typeof(entry) == TYPE_DICTIONARY:
 			dead_archive.append(Dictionary(entry).duplicate(true))
 	building_assignments = Dictionary(data.get("building_assignments", building_assignments)).duplicate(true)
-	active_party_indices = Array(data.get("active_party_indices", [])).duplicate()
+	active_party_indices.clear()
+	for idx in Array(data.get("active_party_indices", [])):
+		active_party_indices.append(int(idx))
 	current_expedition = Dictionary(data.get("current_expedition", {})).duplicate(true)
 
 	var content_registry: Node = get_node("/root/ContentRegistry")
